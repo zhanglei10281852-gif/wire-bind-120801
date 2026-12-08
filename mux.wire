@@ -1,0 +1,22 @@
+module desk
+record Sample @49
+  u8 firmware @1
+  bits status @2 width=3 at=0
+  bits alarm @3 width=5 at=3
+  u16 value @4
+  u8 grade @5
+  u8 valueCheck @6
+  u8 extensionBytes @7
+  block vendor @8 len=extensionBytes
+  u8 tailCheck @9
+  variant tailKind @10 in vendor tag=status
+layout 2 for Sample
+  code 2 at firmware
+  range valueCheck covers firmware..grade release value,status
+  range tailCheck covers vendor preserve vendor
+  tailKind 5 embeds transcript from value contributors
+layout 3 for Sample
+  code 3 at firmware
+  range valueCheck covers firmware..grade release value,status,alarm
+  range tailCheck covers vendor preserve vendor
+  tailKind 3 embeds transcript from value contributors

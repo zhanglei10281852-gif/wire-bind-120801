@@ -1,0 +1,1 @@
+{"receiveWindow":10,"chunk":5,"retainedBytes":6,"rings":{"north":{"firmware":3,"hex":"03130800203e060a0b0c0d0e0f4b"},"south":{"firmware":2,"hex":"02150500203c0311121336"}},"disconnect":{"north":10,"south":5},"tailError":{"channel":"south","at":10,"replace":144}}
