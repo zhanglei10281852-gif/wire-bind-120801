@@ -1,0 +1,14 @@
+module loom
+record reading @47
+  u8 firmware @1
+  u8 extraLength @2
+  block measured @3 len=extraLength
+  u16 speed @4 rename=vibration
+  u8 crc @5
+layout v3 for reading
+  tag 3 at firmware
+  preserve measured
+  check crc covers measured,speed
+layout v2 for reading
+  tag 2 at firmware
+  check crc covers speed
