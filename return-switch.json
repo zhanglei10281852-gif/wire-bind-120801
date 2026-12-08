@@ -1,0 +1,1 @@
+{"case":"r-9","channel":"repair-live","startingFirmware":4,"prefixBytes":5,"nextWindowBytes":6,"eventAfter":"first-window-confirmed","alternatives":[{"nextFirmware":6,"carryAcceptedPrefix":true},{"nextFirmware":5,"carryAcceptedPrefix":false}],"otherChannel":{"name":"prior-lot","version":3,"unchanged":true}}

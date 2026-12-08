@@ -1,0 +1,39 @@
+module fleet
+record Measurement @49
+  u8 firmware @1
+  bits status @2 width=3 at=0
+  bits alarm @3 width=5 at=3
+  u16 value @4
+  u8 grade @5
+  u16 operatorNote @14 when status == 3
+  u8 collectionCheck @6
+  u8 length @7
+  block vendor @8 len=length
+  u8 vendorCheck @9
+layout 3 for Measurement
+  code 3 at firmware
+  fields firmware,status,alarm,value,grade,collectionCheck,length,vendor,vendorCheck
+  range collectionCheck covers firmware..grade release value,status,alarm
+  range vendorCheck covers vendor preserve vendor when status == 3 as raw.vendor.optics
+layout 4 for Measurement
+  code 4 at firmware
+  fields firmware,status,alarm,grade,value,operatorNote,collectionCheck,length,vendor,vendorCheck
+  range collectionCheck covers status..operatorNote release value,status,alarm
+  range vendorCheck covers vendor preserve vendor when status == 3 as raw.vendor.optics
+layout 5 for Measurement
+  code 5 at firmware
+  fields firmware,status,alarm,grade,value,operatorNote,collectionCheck,length,vendor,vendorCheck
+  range collectionCheck covers status..operatorNote release value,status,alarm
+  range vendorCheck covers vendor preserve vendor when status == 3 as raw.vendor.spectral
+layout 6 for Measurement
+  code 6 at firmware
+  accept prefix from 4 through value when status == 3
+  fields firmware,status,alarm,grade,value,collectionCheck,operatorNote,length,vendor,vendorCheck
+  range collectionCheck covers status..value release value,status,alarm
+  range vendorCheck covers operatorNote,vendor preserve vendor when status == 3 as raw.vendor.optics
+layout 7 for Measurement
+  code 7 at firmware
+  accept prefix from 6 through operatorNote when status == 3
+  fields firmware,status,alarm,grade,value,collectionCheck,operatorNote,length,vendor,vendorCheck
+  range collectionCheck covers status..value release value,status,alarm
+  range vendorCheck covers grade,operatorNote,vendor preserve vendor when status == 3 as raw.vendor.optics
